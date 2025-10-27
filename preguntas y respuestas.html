@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 10 - Juego de Preguntas y Respuestas</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #1d4350, #a43931);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    .contenedor {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 600px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .pregunta {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .opciones {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button {
+      background-color: #ff9800;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #e68900;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <h1>Juego de Preguntas y Respuestas</h1>
+
+    <div id="quiz">
+      <div class="pregunta" id="pregunta"></div>
+      <div class="opciones" id="opciones"></div>
+    </div>
+
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    const preguntas = [
+      {
+        pregunta: "¿Qué lenguaje se usa para dar estilo a una página web?",
+        opciones: ["HTML", "CSS", "JavaScript"],
+        respuestaCorrecta: 1
+      },
+      {
+        pregunta: "¿Qué etiqueta HTML se usa para insertar JavaScript?",
+        opciones: ["<js>", "<script>", "<code>"],
+        respuestaCorrecta: 1
+      },
+      {
+        pregunta: "¿Cuál de los siguientes es un framework CSS?",
+        opciones: ["Bootstrap", "Python", "React"],
+        respuestaCorrecta: 0
+      }
+    ];
+
+    let indicePregunta = 0;
+    let puntuacion = 0;
+
+    const preguntaElemento = document.getElementById("pregunta");
+    const opcionesElemento = document.getElementById("opciones");
+    const resultadoElemento = document.getElementById("resultado");
+
+    function mostrarPregunta() {
+
+      if (indicePregunta >= preguntas.length) {
+        mostrarResultadoFinal();
+        return;
+      }
+
+      const actual = preguntas[indicePregunta];
+      preguntaElemento.textContent = actual.pregunta;
+      opcionesElemento.innerHTML = "";
+
+      actual.opciones.forEach((opcion, i) => {
+        const boton = document.createElement("button");
+        boton.textContent = opcion;
+        boton.onclick = () => verificarRespuesta(i);
+        opcionesElemento.appendChild(boton);
+      });
+    }
+
+    function verificarRespuesta(indiceSeleccionado) {
+      const actual = preguntas[indicePregunta];
+      if (indiceSeleccionado === actual.respuestaCorrecta) {
+        puntuacion++;
+      }
+      indicePregunta++;
+      mostrarPregunta();
+    }
+
+    function mostrarResultadoFinal() {
+      document.getElementById("quiz").style.display = "none";
+      resultadoElemento.innerHTML = `
+        ✅ ¡Has completado el juego!<br>
+        Tu puntuación final es: <strong>${puntuacion} / ${preguntas.length}</strong>
+      `;
+    }
+
+    mostrarPregunta();
+  </script>
+
+</body>
+</html>

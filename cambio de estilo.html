@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cambio de Estilo al Clic</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f0f0;
+      padding-top: 100px;
+    }
+
+    #caja {
+      width: 300px;
+      height: 200px;
+      background-color: #3498db;
+      margin: 0 auto 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: background-color 0.5s ease;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #2ecc71;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #27ae60;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="caja"></div>
+  <button id="boton">Cambiar Color</button>
+
+  <script>
+    const caja = document.getElementById('caja');
+    const boton = document.getElementById('boton');
+
+    boton.addEventListener('click', () => {
+      const colorAleatorio = '#' + Math.floor(Math.random() * 16777215).toString(16);
+      caja.style.backgroundColor = colorAleatorio;
+    });
+  </script>
+
+</body>
+</html>

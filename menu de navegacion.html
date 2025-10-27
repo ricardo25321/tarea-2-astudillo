@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 7 - Menú de Navegación Desplegable</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f3;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: #333;
+      overflow: hidden;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      float: left;
+      position: relative;
+    }
+
+    nav ul li a {
+      display: block;
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      background-color: #333;
+      transition: background 0.3s;
+    }
+
+    nav ul li a:hover {
+      background-color: #4CAF50;
+    }
+
+    /* Submenú oculto */
+    nav ul li ul {
+      display: none;
+      position: absolute;
+      top: 48px;
+      left: 0;
+      background-color: #444;
+      min-width: 180px;
+      z-index: 1000;
+      border-radius: 0 0 5px 5px;
+    }
+
+    nav ul li ul li {
+      float: none;
+    }
+
+    nav ul li ul li a {
+      padding: 12px;
+      color: white;
+    }
+
+    nav ul li ul li a:hover {
+      background-color: #555;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 60px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li>
+        <a href="#" onclick="toggleSubmenu(event, 'submenu1')">Inicio ▾</a>
+        <ul id="submenu1">
+          <li><a href="#">Noticias</a></li>
+          <li><a href="#">Eventos</a></li>
+          <li><a href="#">Actualizaciones</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#" onclick="toggleSubmenu(event, 'submenu2')">Servicios ▾</a>
+        <ul id="submenu2">
+          <li><a href="#">Diseño Web</a></li>
+          <li><a href="#">Desarrollo</a></li>
+          <li><a href="#">Mantenimiento</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#" onclick="toggleSubmenu(event, 'submenu3')">Contacto ▾</a>
+        <ul id="submenu3">
+          <li><a href="#">Correo</a></li>
+          <li><a href="#">Teléfono</a></li>
+          <li><a href="#">Ubicación</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <h1>Ejercicio 7: Menú Desplegable con JavaScript</h1>
+
+  <script>
+    function toggleSubmenu(event, id) {
+      event.preventDefault(); 
+      let submenu = document.getElementById(id);
+
+      let submenus = document.querySelectorAll('nav ul li ul');
+      submenus.forEach(menu => {
+        if (menu !== submenu) {
+          menu.style.display = 'none';
+        }
+      });
+
+      submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+    }
+ 
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('nav')) {
+        document.querySelectorAll('nav ul li ul').forEach(menu => {
+          menu.style.display = 'none';
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

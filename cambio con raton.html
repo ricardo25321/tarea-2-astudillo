@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cambio de Imagen al Pasar el Ratón</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f4f4f4;
+    }
+
+    img {
+      width: 400px;
+      height: 250px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      cursor: pointer;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Pasa el ratón sobre la imagen 👇</h2>
+  <img id="imagen" src="https://static.wikia.nocookie.net/aktsuki/images/f/f9/DragonBallSupernt.jpg/revision/latest/scale-to-width-down/1200?cb=20160211042125&path-prefix=es" alt="Imagen principal">
+
+  <script>
+    const imagen = document.getElementById('imagen');
+
+    const imagenOriginal = "https://i.blogs.es/a59f36/los-caballeros-del-zodiaco/1366_2000.jpeg";
+    const imagenCambio = "https://i.pinimg.com/1200x/72/5a/25/725a2520ebb825547c1a0f6ac3c50b9e.jpg";
+
+    imagen.addEventListener('mouseover', () => {
+      imagen.src = imagenCambio;
+    });
+
+    imagen.addEventListener('mouseout', () => {
+      imagen.src = imagenOriginal;
+    });
+  </script>
+
+</body>
+</html>
